@@ -26,3 +26,6 @@ MIT — see [LICENSE](LICENSE).
 
 ## Maintainer
 [arjeet18](https://github.com/arjeet18). This is an early-stage project, not an established open-source ecosystem project.
+
+## Automated tests
+Run `node --test tests/*.test.js` using Node.js 18 or later. GitHub Actions runs the tests and JavaScript syntax checks on pushes and pull requests. See [TESTING.md](TESTING.md) for manual browser checks. Automated tests cover calculation and date logic, not the full browser UI.
