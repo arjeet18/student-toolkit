@@ -1,2 +1,26 @@
-# student-toolkit
-Free and open-source study tools for students
+# Student Toolkit
+
+Free, open-source study tools that run entirely in your browser.
+
+## Features
+- Focus timer with adjustable session length
+- Percentage calculator with input validation
+- Local study checklist (saved in your browser)
+
+## Try it
+Open `index.html` in a modern browser. No build tools, accounts, or API keys required.
+
+## Deploy with GitHub Pages
+Go to **Settings → Pages → Build and deployment → Deploy from a branch**, choose `main` and `/ (root)`, then save. GitHub will provide a public URL after publishing.
+
+## Privacy
+Tasks are stored only in your browser's localStorage. No analytics or external services are used.
+
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and practical improvements are welcome.
+
+## License
+MIT — see [LICENSE](LICENSE).
+
+## Maintainer
+[arjeet18](https://github.com/arjeet18). This is an early-stage project, not an established open-source ecosystem project.
