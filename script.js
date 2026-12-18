@@ -1,0 +1,15 @@
+"use strict";
+const $=id=>document.getElementById(id);
+let remaining=25*60, interval=null, endTime=0;
+function renderTimer(){const m=Math.floor(remaining/60),s=remaining%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");document.title=$("timer").textContent+" • Student Toolkit";}
+function stop(){clearInterval(interval);interval=null;$("start").textContent="Start";}
+function tick(){remaining=Math.max(0,Math.ceil((endTime-Date.now())/1000));renderTimer();if(remaining===0){stop();$("timer").setAttribute("aria-label","Session complete");}}
+$("start").addEventListener("click",()=>{if(interval){tick();stop();return;}if(remaining===0)remaining=Number($("minutes").value)*60;endTime=Date.now()+remaining*1000;interval=setInterval(tick,250);$("start").textContent="Pause";});
+$("reset").addEventListener("click",()=>{stop();remaining=Number($("minutes").value)*60;renderTimer();});
+$("minutes").addEventListener("change",()=>{const n=Number($("minutes").value);if(!Number.isInteger(n)||n<1||n>180){$("minutes").value=25;}stop();remaining=Number($("minutes").value)*60;renderTimer();});
+$("calculate").addEventListener("click",()=>{const earned=Number($("earned").value),total=Number($("total").value),valid=$("earned").value!==""&&$("total").value!==""&&Number.isFinite(earned)&&Number.isFinite(total)&&total>0&&earned>=0&&earned<=total;$("grade").textContent=valid?"Percentage: "+(earned/total*100).toFixed(2)+"%":"Enter valid marks (earned must not exceed total).";});
+const storageKey="student-toolkit-tasks-v1";let tasks=[];try{const data=JSON.parse(localStorage.getItem(storageKey)||"[]");if(Array.isArray(data))tasks=data.filter(x=>x&&typeof x.text==="string"&&typeof x.done==="boolean").slice(0,100);}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(tasks));}catch{}}
+function renderTasks(){const list=$("tasks");list.replaceChildren();tasks.forEach((t,i)=>{const li=document.createElement("li"),check=document.createElement("input"),span=document.createElement("span"),remove=document.createElement("button");check.type="checkbox";check.checked=t.done;check.setAttribute("aria-label","Complete "+t.text);check.addEventListener("change",()=>{t.done=check.checked;save();renderTasks();});span.textContent=t.text;if(t.done)span.style.textDecoration="line-through";remove.textContent="Remove";remove.setAttribute("aria-label","Remove "+t.text);remove.addEventListener("click",()=>{tasks.splice(i,1);save();renderTasks();});li.append(check,span,remove);list.append(li);});}
+$("task-form").addEventListener("submit",e=>{e.preventDefault();const text=$("task").value.trim();if(!text||tasks.length>=100)return;tasks.push({text,done:false});$("task").value="";save();renderTasks();});
+$("clear").addEventListener("click",()=>{tasks=tasks.filter(t=>!t.done);save();renderTasks();});renderTimer();renderTasks();
