@@ -3,9 +3,11 @@
 Free, open-source study tools that run entirely in your browser.
 
 ## Features
-- Focus timer with adjustable session length
+- Focus timer with adjustable session length and a 5-minute break
 - Percentage calculator with input validation
 - Local study checklist (saved in your browser)
+- CGPA conversion with configurable institutional multiplier
+- Exam countdown with locally saved exam date
 
 ## Try it
 Open `index.html` in a modern browser. No build tools, accounts, or API keys required.
@@ -14,7 +16,7 @@ Open `index.html` in a modern browser. No build tools, accounts, or API keys req
 Go to **Settings → Pages → Build and deployment → Deploy from a branch**, choose `main` and `/ (root)`, then save. GitHub will provide a public URL after publishing.
 
 ## Privacy
-Tasks are stored only in your browser's localStorage. No analytics or external services are used.
+Tasks and exam details are stored only in your browser's localStorage. No analytics or external services are used.
 
 ## Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and practical improvements are welcome.
