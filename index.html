@@ -6,4 +6,20 @@
 <article class="card"><h2>Study checklist</h2><p>Keep track of today's tasks on this device.</p><form id="task-form"><label for="task">New task</label><div class="actions"><input id="task" maxlength="120" required placeholder="Revise chapter 3"><button>Add</button></div></form><ul id="tasks"></ul><button id="clear" class="secondary">Clear completed</button></article>
 <article class="card"><h2>CGPA converter</h2><p>Convert CGPA to a percentage using your institution's multiplier. Confirm the official conversion rule first.</p><label for="cgpa">CGPA (0–10)</label><input id="cgpa" type="number" min="0" max="10" step="0.01" placeholder="8.5"><label for="factor">Conversion multiplier</label><input id="factor" type="number" min="0.01" max="100" step="0.01" value="9.5"><button id="convert">Convert</button><output id="cgpa-result" aria-live="polite"></output></article>
 <article class="card"><h2>Exam countdown</h2><p>Track your next exam. The date stays on this device.</p><label for="exam-name">Exam name</label><input id="exam-name" maxlength="80" placeholder="Final exam"><label for="exam-date">Exam date</label><input id="exam-date" type="date"><button id="save-exam">Save countdown</button><output id="exam-result" aria-live="polite"></output></article></section>
-<footer>Made for students, by the open-source community. <a href="https://github.com/arjeet18/student-toolkit">Contribute on GitHub</a>.</footer></main><script src="logic.js" defer></script><script src="script.js" defer></script></body></html>
+<footer>Made for students, by the open-source community. <a href="https://github.com/arjeet18/student-toolkit">Contribute on GitHub</a>.<br>We use cookie-free Vercel Analytics for page counts, device types and countries. <a href="/boardmaths-10/visit-preferences.html">Visit preferences</a></footer></main><script src="logic.js" defer></script><script src="script.js" defer></script><script>
+;(() => {
+  if (window !== window.top || location.origin !== 'https://arjeet18.github.io' ||
+      !["/student-toolkit/","/student-toolkit/index.html"].includes(location.pathname) ||
+      navigator.doNotTrack === '1' || navigator.globalPrivacyControl ||
+      document.getElementById('bm-visit')) return;
+  
+  try { if (localStorage.getItem('arjeet18:skip-count') === 'yes') return; } catch { return; }
+  const frame = document.createElement('iframe');
+  frame.hidden = true;
+  frame.id = 'bm-visit';
+  frame.title = 'Anonymous page statistics';
+  frame.referrerPolicy = 'no-referrer';
+  frame.src = 'https://boardmaths-10-stats-arjeet18.vercel.app/student-toolkit/index';
+  document.body.append(frame);
+})();
+</script></body></html>

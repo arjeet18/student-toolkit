@@ -16,7 +16,7 @@ Open `index.html` in a modern browser. No build tools, accounts, or API keys req
 Go to **Settings → Pages → Build and deployment → Deploy from a branch**, choose `main` and `/ (root)`, then save. GitHub will provide a public URL after publishing.
 
 ## Privacy
-Tasks and exam details are stored only in your browser's localStorage. No analytics or external services are used.
+Tasks and exam details are stored only in your browser's localStorage. On GitHub Pages, cookie-free Vercel Analytics counts visits without sending study data. [Visit preferences](https://arjeet18.github.io/boardmaths-10/visit-preferences.html).
 
 ## Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and practical improvements are welcome.
